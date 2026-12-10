@@ -1,0 +1,18 @@
+public/index.html
+  h_fd953ca96d9833 6,404,411,461,557-563,579-580,785-797,828-859,936-967,974-987,1153-1161,1232-1233
+public/personal-data-consent.html
+  h_fd953ca96d9833 1-151
+public/user-agreement.html
+  h_fd953ca96d9833 1-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f36f9e4812b8ecc4f5b77106c6235eeb2c53495d",
+  "prompts": {},
+  "humans": {
+    "h_fd953ca96d9833": {
+      "author": "Ilyas Gelyazutdinov <i.v.gelyazutdinov@moedelo.org>"
+    }
+  }
+}
