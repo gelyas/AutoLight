@@ -239,6 +239,8 @@ async function sendLeadToTelegram({ name, phone, email, message, ip, userAgent, 
     '',
     '<b>Сообщение:</b>',
     escapeHtml(message),
+    '',
+    ...sourceLines,
   ].join('\n');
 
 
@@ -246,42 +248,29 @@ async function sendLeadToTelegram({ name, phone, email, message, ip, userAgent, 
   const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
 
     method: 'POST',
-
+    signal: AbortSignal.timeout(10000),
     headers: { 'Content-Type': 'application/json' },
-
     body: JSON.stringify({
-
       chat_id: chatId,
-
       text,
-
       parse_mode: 'HTML'
-
     })
-
   });
-
-
 
   const result = await response.json().catch(() => ({}));
 
   if (!response.ok || !result.ok) {
+      console.error('Telegram API error:', {
+      status: response.status,
+      description: result.description || 'Unknown error'
+    });
 
     return {
-
       ok: false,
-
       status: 500,
-
-      message: 'Ошибка отправки в Telegram. Проверьте настройки бота.',
-
-      error: process.env.NODE_ENV === 'development' ? result : undefined
-
-    };
-
+      message: 'Ошибка отправки в Telegram. Попробуйте позже'
+     };
   }
-
-
 
   return { ok: true };
 
@@ -459,18 +448,6 @@ app.post('/api/lead', async (req, res) => {
 
 
 app.listen(PORT, () => {
-
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-
-  if (chatId && !String(chatId).trim().startsWith('-')) {
-
-    // eslint-disable-next-line no-console
-
-    console.warn('Telegram: TELEGRAM_CHAT_ID похож на личный чат. Для группы используйте отрицательный id, например -5219787426');
-
-  }
-
-  // eslint-disable-next-line no-console
 
   console.log(`AutoLight server started: http://localhost:${PORT}`);
 
